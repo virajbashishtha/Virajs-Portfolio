@@ -1,0 +1,452 @@
+component MiniProject(num, tag, title, desc) {
+  col gap(8) {
+    row justify("between") align("center") {
+      text "{{num}}" size(12) color("#64748b")
+      badge "{{tag}}" color("#2563eb")
+    }
+    heading "{{title}}" size(20) color("#0f172a")
+    text "{{desc}}" size(14) color("#475569")
+  }
+}
+
+page Home "/" {
+  access: public
+  title: "Viraj — Student Portfolio"
+  uses: []
+  view {
+    state filter = "all"
+    state picked = "careplus"
+    state skillView = "now"
+    state nameInput = ""
+    state emailInput = ""
+    state noteInput = ""
+    state sent = false
+    state showMail = false
+
+    col gap(0) pad(0) bg("#f8fafc") color("#0f172a") {
+      sticky_nav bg("#ffffff") color("#0f172a") {
+        link "Viraj" target("#top")
+        link "About" target("#about")
+        link "Projects" target("#projects")
+        link "Skills" target("#skills")
+        link "Learning" target("#learning")
+        link "Contact" target("#contact")
+      }
+
+      box id("top") pad(56) bg("#f8fafc") {
+        col max(920) gap(20) {
+          row gap(8) wrap align("center") {
+            badge "1st Year B.Tech CSE" pill color("#2563eb")
+            badge "Learning JS · ~2 months" color("#334155")
+          }
+          heading "Hi, I'm Viraj 👋" size(46) color("#0f172a")
+          text "I'm a 1st year Computer Science student at Bosscoder School of Technology. I started learning JavaScript about 2 months ago, so this is just a simple one-page portfolio of the things I've built and tried so far." size(17) color("#475569")
+          text "Click any button below to jump straight to that section:" size(14) color("#64748b")
+          row gap(10) wrap align("center") {
+            box bg("#2563eb") border("#2563eb") pad(10) radius(8) hover_bg("#1d4ed8") {
+              link "My Projects →" target("#projects") color("#ffffff")
+            }
+            box bg("#ffffff") border("#cbd5e1") pad(10) radius(8) hover_bg("#f1f5f9") {
+              link "About Me" target("#about") color("#0f172a")
+            }
+            box bg("#ffffff") border("#cbd5e1") pad(10) radius(8) hover_bg("#f1f5f9") {
+              link "Skills" target("#skills") color("#0f172a")
+            }
+            box bg("#ffffff") border("#cbd5e1") pad(10) radius(8) hover_bg("#f1f5f9") {
+              link "What I'm Learning" target("#learning") color("#0f172a")
+            }
+            box bg("#ffffff") border("#cbd5e1") pad(10) radius(8) hover_bg("#f1f5f9") {
+              link "Contact" target("#contact") color("#0f172a")
+            }
+          }
+        }
+      }
+
+      box id("about") pad(48) bg("#ffffff") border("#e2e8f0") {
+        col max(920) gap(24) {
+          row justify("between") align("center") wrap gap(12) {
+            heading "About Me" size(30) color("#0f172a")
+            box bg("#f1f5f9") border("#cbd5e1") pad(8) radius(8) {
+              link "Go to Projects ↓" target("#projects") color("#0f172a")
+            }
+          }
+
+          text "I'm Viraj Bashishtha, currently in my 1st year of B.Tech CSE. Before college I didn't build much on the web — right now I'm mostly learning HTML, CSS, basic JavaScript, Git, and Python step by step." size(16) color("#334155")
+          text "I like building small real projects even if they aren't perfect yet. Some of them are college lab practicals, some are experiments with AI tools and new frameworks, and one (CarePlus+) is actually live online." size(15) color("#475569")
+
+          grid cols(4) cols_sm(2) gap(12) {
+            box pad(16) bg("#f8fafc") border("#e2e8f0") radius(8) {
+              col gap(4) {
+                heading "1st Year" size(22) color("#2563eb")
+                text "B.Tech CSE" size(13) color("#64748b")
+              }
+            }
+            box pad(16) bg("#f8fafc") border("#e2e8f0") radius(8) {
+              col gap(4) {
+                heading "2 Months" size(22) color("#0f172a")
+                text "Learning JS" size(13) color("#64748b")
+              }
+            }
+            box pad(16) bg("#f8fafc") border("#e2e8f0") radius(8) {
+              col gap(4) {
+                heading "6" size(22) color("#0f172a")
+                text "Projects & labs" size(13) color("#64748b")
+              }
+            }
+            box pad(16) bg("#f8fafc") border("#e2e8f0") radius(8) {
+              col gap(4) {
+                heading "1" size(22) color("#2563eb")
+                text "Live site so far" size(13) color("#64748b")
+              }
+            }
+          }
+        }
+      }
+
+      box id("projects") pad(52) bg("#f8fafc") {
+        col max(920) gap(22) {
+          row justify("between") align("center") wrap gap(12) {
+            col gap(4) {
+              heading "Projects & Practice Work" size(30) color("#0f172a")
+              text "Everything I've worked on so far. Click a filter or press Details on any card." size(14) color("#64748b")
+            }
+            box bg("#ffffff") border("#cbd5e1") pad(8) radius(8) {
+              link "Go to Skills ↓" target("#skills") color("#0f172a")
+            }
+          }
+
+          row gap(8) wrap {
+            button "All (6)" on_click(set(filter, "all")) variant("primary")
+            button "Web Apps" on_click(set(filter, "web")) variant("outline")
+            button "Tools & Labs" on_click(set(filter, "other")) variant("outline")
+          }
+
+          col gap(16) show_if(filter == "all") {
+            grid cols(2) cols_sm(1) gap(16) {
+              box pad(20) bg("#ffffff") border("#e2e8f0") radius(10) hover_y(-2) on_click(set(picked, "careplus")) {
+                col gap(12) {
+                  MiniProject num("#01") tag("LIVE") title("CarePlus+") desc("Doctor discovery and hospital slot site. Built with React + TypeScript while learning how components and props work. Deployed on Vercel.")
+                  row gap(10) wrap align("center") {
+                    button "Details" on_click(set(picked, "careplus")) variant("outline")
+                    link "Open Site ↗" target("https://careplus-puce.vercel.app") color("#2563eb")
+                  }
+                }
+              }
+              box pad(20) bg("#ffffff") border("#e2e8f0") radius(10) hover_y(-2) on_click(set(picked, "weblab")) {
+                col gap(12) {
+                  MiniProject num("#02") tag("COLLEGE LAB") title("Web Dev Lab (P1–P13)") desc("My 1st semester HTML & CSS practicals: terminal, Git/GitHub basics, bio page, layout comparisons, and a newspaper-style page.")
+                  row gap(10) wrap {
+                    button "Details" on_click(set(picked, "weblab")) variant("outline")
+                  }
+                }
+              }
+            }
+            grid cols(2) cols_sm(1) gap(16) {
+              box pad(20) bg("#ffffff") border("#e2e8f0") radius(10) hover_y(-2) on_click(set(picked, "attendance")) {
+                col gap(12) {
+                  MiniProject num("#03") tag("PYTHON") title("Attendance Tracker") desc("Small Python script that reads my attendance Excel sheet and saves simple JSON snapshots and a daily markdown log.")
+                  row gap(10) wrap {
+                    button "Details" on_click(set(picked, "attendance")) variant("outline")
+                  }
+                }
+              }
+              box pad(20) bg("#ffffff") border("#e2e8f0") radius(10) hover_y(-2) on_click(set(picked, "proofhire")) {
+                col gap(12) {
+                  MiniProject num("#04") tag("INTERNSHIP") title("ProofHire (Kollabrix)") desc("Working on a student-to-startup hiring platform. Still learning Next.js and Supabase as I build pages for it.")
+                  row gap(10) wrap {
+                    button "Details" on_click(set(picked, "proofhire")) variant("outline")
+                  }
+                }
+              }
+            }
+            grid cols(2) cols_sm(1) gap(16) {
+              box pad(20) bg("#ffffff") border("#e2e8f0") radius(10) hover_y(-2) on_click(set(picked, "codenapkin")) {
+                col gap(12) {
+                  MiniProject num("#05") tag("EXPERIMENT") title("CodeNapkin") desc("A study page idea made in Loom where beginners can track daily coding goals and check small code snippets.")
+                  row gap(10) wrap {
+                    button "Details" on_click(set(picked, "codenapkin")) variant("outline")
+                  }
+                }
+              }
+              box pad(20) bg("#ffffff") border("#e2e8f0") radius(10) hover_y(-2) on_click(set(picked, "halolens")) {
+                col gap(12) {
+                  MiniProject num("#06") tag("IDEA") title("HaloLens") desc("Quick mock-up of a Circle-to-Search style tool for laptops, made while trying out Loom for the first time.")
+                  row gap(10) wrap {
+                    button "Details" on_click(set(picked, "halolens")) variant("outline")
+                  }
+                }
+              }
+            }
+          }
+
+          grid cols(2) cols_sm(1) gap(16) show_if(filter == "web") {
+            box pad(20) bg("#ffffff") border("#e2e8f0") radius(10) hover_y(-2) on_click(set(picked, "careplus")) {
+              col gap(12) {
+                MiniProject num("#01") tag("LIVE") title("CarePlus+") desc("Doctor discovery and hospital slot site. Built with React + TypeScript while learning how components and props work. Deployed on Vercel.")
+                row gap(10) wrap align("center") {
+                  button "Details" on_click(set(picked, "careplus")) variant("outline")
+                  link "Open Site ↗" target("https://careplus-puce.vercel.app") color("#2563eb")
+                }
+              }
+            }
+            box pad(20) bg("#ffffff") border("#e2e8f0") radius(10) hover_y(-2) on_click(set(picked, "proofhire")) {
+              col gap(12) {
+                MiniProject num("#04") tag("INTERNSHIP") title("ProofHire (Kollabrix)") desc("Working on a student-to-startup hiring platform. Still learning Next.js and Supabase as I build pages for it.")
+                row gap(10) wrap {
+                  button "Details" on_click(set(picked, "proofhire")) variant("outline")
+                }
+              }
+            }
+          }
+
+          col gap(16) show_if(filter == "other") {
+            grid cols(2) cols_sm(1) gap(16) {
+              box pad(20) bg("#ffffff") border("#e2e8f0") radius(10) hover_y(-2) on_click(set(picked, "weblab")) {
+                col gap(12) {
+                  MiniProject num("#02") tag("COLLEGE LAB") title("Web Dev Lab (P1–P13)") desc("My 1st semester HTML & CSS practicals: terminal, Git/GitHub basics, bio page, layout comparisons, and a newspaper-style page.")
+                  row gap(10) wrap {
+                    button "Details" on_click(set(picked, "weblab")) variant("outline")
+                  }
+                }
+              }
+              box pad(20) bg("#ffffff") border("#e2e8f0") radius(10) hover_y(-2) on_click(set(picked, "attendance")) {
+                col gap(12) {
+                  MiniProject num("#03") tag("PYTHON") title("Attendance Tracker") desc("Small Python script that reads my attendance Excel sheet and saves simple JSON snapshots and a daily markdown log.")
+                  row gap(10) wrap {
+                    button "Details" on_click(set(picked, "attendance")) variant("outline")
+                  }
+                }
+              }
+            }
+            grid cols(2) cols_sm(1) gap(16) {
+              box pad(20) bg("#ffffff") border("#e2e8f0") radius(10) hover_y(-2) on_click(set(picked, "codenapkin")) {
+                col gap(12) {
+                  MiniProject num("#05") tag("EXPERIMENT") title("CodeNapkin") desc("A study page idea made in Loom where beginners can track daily coding goals and check small code snippets.")
+                  row gap(10) wrap {
+                    button "Details" on_click(set(picked, "codenapkin")) variant("outline")
+                  }
+                }
+              }
+              box pad(20) bg("#ffffff") border("#e2e8f0") radius(10) hover_y(-2) on_click(set(picked, "halolens")) {
+                col gap(12) {
+                  MiniProject num("#06") tag("IDEA") title("HaloLens") desc("Quick mock-up of a Circle-to-Search style tool for laptops, made while trying out Loom for the first time.")
+                  row gap(10) wrap {
+                    button "Details" on_click(set(picked, "halolens")) variant("outline")
+                  }
+                }
+              }
+            }
+          }
+
+          box pad(22) bg("#eff6ff") border("#bfdbfe") radius(10) {
+            col gap(10) show_if(picked == "careplus") {
+              text "PROJECT NOTE · CAREPLUS+" size(12) color("#2563eb")
+              heading "CarePlus+ — What I learned" size(22) color("#0f172a")
+              text "Helps people browse doctors, check hospital timings, and look at slots. Deploying it on Vercel taught me how builds work and why small bugs always show up after pushing." size(14) color("#334155")
+              row gap(10) wrap {
+                box bg("#2563eb") border("#2563eb") pad(8) radius(8) {
+                  link "Visit CarePlus+ ↗" target("https://careplus-puce.vercel.app") color("#ffffff")
+                }
+                box bg("#ffffff") border("#cbd5e1") pad(8) radius(8) {
+                  link "Ask me about it →" target("#contact") color("#0f172a")
+                }
+              }
+            }
+            col gap(10) show_if(picked == "weblab") {
+              text "PROJECT NOTE · WEB DEV LAB" size(12) color("#2563eb")
+              heading "Web Dev Lab Practicals (P1–P13)" size(22) color("#0f172a")
+              text "Where I actually learned the basics: terminal commands, pushing to GitHub, making a bio page, trying flexbox/grid layouts, and cloning a newspaper layout." size(14) color("#334155")
+              row gap(10) wrap {
+                box bg("#ffffff") border("#cbd5e1") pad(8) radius(8) {
+                  link "Go to Skills ↓" target("#skills") color("#0f172a")
+                }
+              }
+            }
+            col gap(10) show_if(picked == "attendance") {
+              text "PROJECT NOTE · ATTENDANCE TRACKER" size(12) color("#2563eb")
+              heading "Attendance Tracker (Python)" size(22) color("#0f172a")
+              text "Made this for myself so I don't have to keep squinting at Excel files every week. Reads latest.xlsx, saves snapshots in JSON, and writes a clean markdown log." size(14) color("#334155")
+              row gap(10) wrap {
+                box bg("#ffffff") border("#cbd5e1") pad(8) radius(8) {
+                  link "Contact me →" target("#contact") color("#0f172a")
+                }
+              }
+            }
+            col gap(10) show_if(picked == "proofhire") {
+              text "PROJECT NOTE · PROOFHIRE" size(12) color("#2563eb")
+              heading "ProofHire (Built with Kollabrix)" size(22) color("#0f172a")
+              text "An internship project connecting student builders with startups. I'm still getting comfortable with Next.js and Supabase here and learning a ton from reading existing code." size(14) color("#334155")
+              row gap(10) wrap {
+                box bg("#ffffff") border("#cbd5e1") pad(8) radius(8) {
+                  link "Contact me →" target("#contact") color("#0f172a")
+                }
+              }
+            }
+            col gap(10) show_if(picked == "codenapkin") {
+              text "PROJECT NOTE · CODENAPKIN" size(12) color("#2563eb")
+              heading "CodeNapkin (Loom experiment)" size(22) color("#0f172a")
+              text "Simple beginner coding study page idea with daily goals and a language preview box. Built just to practice layout and state." size(14) color("#334155")
+            }
+            col gap(10) show_if(picked == "halolens") {
+              text "PROJECT NOTE · HALOLENS" size(12) color("#2563eb")
+              heading "HaloLens (Concept mock-up)" size(22) color("#0f172a")
+              text "A fun UI idea for Circle-to-Search on laptops. Mostly buttons, boxes, and state switches to mimic how the screen overlay would feel." size(14) color("#334155")
+            }
+          }
+        }
+      }
+
+      box id("skills") pad(52) bg("#ffffff") border("#e2e8f0") {
+        col max(920) gap(22) {
+          row justify("between") align("center") wrap gap(12) {
+            col gap(4) {
+              heading "My Skills (Honestly)" size(30) color("#0f172a")
+              text "No fake 95% bars here — just where I actually am right now." size(14) color("#64748b")
+            }
+            box bg("#f1f5f9") border("#cbd5e1") pad(8) radius(8) {
+              link "What I'm Learning ↓" target("#learning") color("#0f172a")
+            }
+          }
+
+          row gap(8) wrap {
+            button "Comfortable Basics" on_click(set(skillView, "now")) variant("primary")
+            button "Still Learning" on_click(set(skillView, "next")) variant("outline")
+          }
+
+          grid cols(3) cols_sm(1) gap(14) show_if(skillView == "now") {
+            box pad(18) bg("#f8fafc") border("#e2e8f0") radius(8) {
+              col gap(10) {
+                heading "HTML & CSS" size(18) color("#0f172a")
+                text "Tags, forms, flexbox, basic grid, and simple responsive pages." size(13) color("#475569")
+                progress value(65) color("#2563eb")
+                text "Pretty okay" size(12) color("#64748b")
+              }
+            }
+            box pad(18) bg("#f8fafc") border("#e2e8f0") radius(8) {
+              col gap(10) {
+                heading "JavaScript" size(18) color("#0f172a")
+                text "~2 months in: variables, loops, functions, DOM, and button clicks." size(13) color("#475569")
+                progress value(35) color("#2563eb")
+                text "Beginner (~2 mo)" size(12) color("#64748b")
+              }
+            }
+            box pad(18) bg("#f8fafc") border("#e2e8f0") radius(8) {
+              col gap(10) {
+                heading "Git & GitHub" size(18) color("#0f172a")
+                text "add, commit, push, pull, and hosting small repos." size(13) color("#475569")
+                progress value(50) color("#2563eb")
+                text "Getting comfortable" size(12) color("#64748b")
+              }
+            }
+          }
+
+          grid cols(3) cols_sm(1) gap(14) show_if(skillView == "next") {
+            box pad(18) bg("#f8fafc") border("#e2e8f0") radius(8) {
+              col gap(10) {
+                heading "Python" size(18) color("#0f172a")
+                text "Loops, files, JSON, and small helper scripts for college." size(13) color("#475569")
+                progress value(45) color("#334155")
+                text "Basics" size(12) color("#64748b")
+              }
+            }
+            box pad(18) bg("#f8fafc") border("#e2e8f0") radius(8) {
+              col gap(10) {
+                heading "React & Next.js" size(18) color("#0f172a")
+                text "Still figuring out hooks, routing, and why re-renders happen." size(13) color("#475569")
+                progress value(28) color("#334155")
+                text "Early stage" size(12) color("#64748b")
+              }
+            }
+            box pad(18) bg("#f8fafc") border("#e2e8f0") radius(8) {
+              col gap(10) {
+                heading "APIs & Backend" size(18) color("#0f172a")
+                text "Just starting to understand fetch(), async/await, and Supabase." size(13) color("#475569")
+                progress value(20) color("#334155")
+                text "Just starting" size(12) color("#64748b")
+              }
+            }
+          }
+        }
+      }
+
+      box id("learning") pad(52) bg("#f8fafc") {
+        col max(920) gap(22) {
+          row justify("between") align("center") wrap gap(12) {
+            heading "What I'm Learning Right Now" size(30) color("#0f172a")
+            box bg("#ffffff") border("#cbd5e1") pad(8) radius(8) {
+              link "Contact ↓" target("#contact") color("#0f172a")
+            }
+          }
+
+          grid cols(2) cols_sm(1) gap(18) {
+            box pad(20) bg("#ffffff") border("#e2e8f0") radius(10) {
+              col gap(10) {
+                heading "My current JS checklist" size(18) color("#0f172a")
+                text "✅ Variables, if/else, loops & functions" size(14) color("#334155")
+                text "✅ Selecting elements & click events" size(14) color("#334155")
+                text "⏳ Arrays (.map, .filter, .reduce)" size(14) color("#334155")
+                text "⏳ fetch() APIs and async / await" size(14) color("#334155")
+                text "⬜ Building a small project completely from scratch" size(14) color("#64748b")
+              }
+            }
+
+            accordion {
+              qa "Are you open to teaming up or feedback?" answer("Yes! I'm still new so any code review, hackathon team, or project idea is super welcome.")
+              qa "How long have you been coding?" answer("Started proper web dev in my 1st year of B.Tech CSE. I'm about 2 months into JavaScript.")
+              qa "What is this site built with?" answer("One single page made in Pure Loom (.loom) with buttons that jump straight to each topic.")
+            }
+          }
+        }
+      }
+
+      box id("contact") pad(52) bg("#0f172a") color("#f8fafc") {
+        col max(920) gap(26) {
+          grid cols(2) cols_sm(1) gap(28) {
+            col gap(14) {
+              heading "Say hi or send feedback 👋" size(32) color("#f8fafc")
+              text "If you spotted a bug, want to share a tip for learning JS, or just want to connect, email me anytime." size(15) color("#cbd5e1")
+              row gap(10) wrap align("center") {
+                box bg("#2563eb") border("#2563eb") pad(10) radius(8) hover_bg("#1d4ed8") {
+                  link "Email Me ↗" target("mailto:virajbashishtha@gmail.com") color("#ffffff")
+                }
+                button "Show Email" on_click(set(showMail, true)) variant("outline")
+              }
+              text "virajbashishtha@gmail.com" size(14) color("#93c5fd") show_if(showMail == true)
+            }
+
+            box pad(20) bg("#1e293b") border("#334155") radius(10) {
+              col gap(12) show_if(sent == false) {
+                heading "Quick message (demo)" size(18) color("#f8fafc")
+                input placeholder("Your name") bind(nameInput)
+                input placeholder("Your email") bind(emailInput)
+                textarea placeholder("Write something...") bind(noteInput)
+                button "Send Preview" on_click(set(sent, true)) variant("primary")
+                text "This form just saves in the page for now — use Email Me for a real message." size(12) color("#94a3b8")
+              }
+              col gap(12) show_if(sent == true) {
+                badge "SAVED LOCALLY" color("#93c5fd")
+                heading "Thanks {{nameInput}}!" size(22) color("#f8fafc")
+                text "Got your preview note. Click Email Me on the left to send it for real." size(14) color("#cbd5e1")
+                button "Write again" on_click(set(sent, false)) variant("outline")
+              }
+            }
+          }
+
+          divider color("#334155")
+
+          row justify("between") align("center") wrap gap(12) {
+            text "Made by Viraj · 1st Year B.Tech CSE (still learning!)" size(13) color("#94a3b8")
+            row gap(14) wrap {
+              link "Top" target("#top") color("#cbd5e1")
+              link "About" target("#about") color("#cbd5e1")
+              link "Projects" target("#projects") color("#cbd5e1")
+              link "Skills" target("#skills") color("#cbd5e1")
+              link "Learning" target("#learning") color("#cbd5e1")
+            }
+            back_to_top "Back to top ↑"
+          }
+        }
+      }
+    }
+  }
+}

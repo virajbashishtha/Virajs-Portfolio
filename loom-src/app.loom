@@ -1,0 +1,16 @@
+app VirajPortfolio {
+  title: "Viraj — My Portfolio"
+  tagline: "1st year B.Tech CSE student learning web dev and JavaScript."
+  target: web
+  auth: disabled
+  pure: true
+}
+
+theme {
+  mode: light
+  accent: "#2563eb"
+  surface: "#f8fafc"
+  radius: 10
+  font: "system-ui"
+  heading_font: "system-ui"
+}
