@@ -1,7 +1,6 @@
 # Viraj's Portfolio
 
 A simple one-page portfolio I built as a 1st-year B.Tech CSE student (about 2 months into learning JavaScript).
-
 Every button in the navbar and hero jumps straight to its section on the same page (`#about`, `#projects`, `#skills`, `#learning`, `#contact`).
 
 ## What's Inside
@@ -13,5 +12,4 @@ Every button in the navbar and hero jumps straight to its section on the same pa
 
 ## Files
 - `index.html`, `styles.css`, `app.js` — static export deployed to Vercel
-- `loom-src/app.loom`, `loom-src/pages.loom` — source files written in Pure Loom (`.loom`)
 - `vercel.json` — static hosting config for Vercel
